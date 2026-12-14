@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>What Strongman Did — 16:9 Cold Open Screening | RushCut Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07080b;
+      --panel: #101218;
+      --panel-alt: #151821;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent-border: rgba(216, 194, 146, 0.36);
+      --text: #f3f5f9;
+      --muted: #9aa2b2;
+      --accent: #d8c292;
+      --accent-strong: #ebd6a7;
+      --ink-dark: #100e08;
+      --track-v2: #d8c292;
+      --track-v1: #6ea8fe;
+      --track-a1: #63e6be;
+      --track-a2: #ffa94d;
+      --track-a3: #a9e34b;
+      --track-a4: #b197fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(216, 194, 146, 0.07), transparent 46%),
+        var(--bg);
+      color: var(--text);
+      padding: 28px 20px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 760px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(216, 194, 146, 0.11);
+      border: 1px solid rgba(216, 194, 146, 0.28);
+      color: var(--accent-strong);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+      text-wrap: balance;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--ink-dark);
+      border: 1px solid var(--accent-strong);
+    }
+    .btn-primary:hover {
+      background: var(--accent-strong);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--accent-border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent-strong);
+      transform: translateY(-1px);
+    }
+
+    /* 16:9 Cinema Stage */
+    .cinema-card {
+      background: #030406;
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .viewport-16x9 {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+    .beat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 4px 2px 2px;
+    }
+    .beat-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .beat-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: #dce1ec;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .beat-btn:hover, .beat-btn.is-active {
+      background: rgba(216, 194, 146, 0.16);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Specs + Multi-Track Timeline Grid */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 940px) {
+      .lower-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .spec-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-strong);
+      background: rgba(216, 194, 146, 0.1);
+      border: 1px solid rgba(216, 194, 146, 0.24);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Visual NLE Multi-Track Schematic */
+    .nle-tracks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .track-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .track-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .track-lane {
+      position: relative;
+      height: 28px;
+      background: #0a0c10;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .clip-block {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 0 7px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: #0b0d12;
+    }
+    .time-ruler {
+      display: flex;
+      justify-content: space-between;
+      padding-left: 84px;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notes-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .notes-list li {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #d6dbe6;
+      padding-left: 14px;
+      border-left: 2px solid rgba(216, 194, 146, 0.45);
+      text-wrap: pretty;
+    }
+    .notes-list strong {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="title-group">
+        <div class="eyebrow">16:9 Documentary Cold Open · v5 Guide Cut</div>
+        <h1>What Strongman Did to Eddie Hall, Thor&nbsp;Björnsson and Brian&nbsp;Shaw</h1>
+        <p class="subtitle">1920×1080 30fps master cut (01:02.2 · −14.0&nbsp;LUFS) covering P01–P04, multi-angle F01, clean studio C01, four-portrait S01, editable T01, and restrained F02&nbsp;aftermath.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="./master_1080p.mp4" download="What_Strongman_Did_Cold_Open_1080p.mp4">Download 1080p MP4</a>
+        <a class="btn btn-secondary" href="./timeline_xmeml_v4.xml" download="What_Strongman_Did_Cold_Open_XMEML_v4.xml">Download Premiere / Resolve XML</a>
+      </div>
+    </header>
+
+    <section class="cinema-card" aria-label="16:9 Screening Player">
+      <div class="viewport-16x9">
+        <video id="player" controls preload="metadata" playsinline poster="./poster_hd.jpg">
+          <source src="./master_1080p.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="beat-bar">
+        <span class="beat-label">Jump to Beat:</span>
+        <button class="beat-btn" type="button" data-seek="0">0:00 · P01/F01 Leeds 500 kg</button>
+        <button class="beat-btn" type="button" data-seek="22.25">0:22 · P02 Pull &amp; Nosebleed</button>
+        <button class="beat-btn" type="button" data-seek="30.35">0:30.4 · Arena Floor Collapse</button>
+        <button class="beat-btn" type="button" data-seek="31.94">0:32 · C01 Eddie Studio Hook</button>
+        <button class="beat-btn" type="button" data-seek="38.90">0:39 · P03/S01 Four Portraits</button>
+        <button class="beat-btn" type="button" data-seek="53.00">0:53 · T01 Hard-Cut Title</button>
+        <button class="beat-btn" type="button" data-seek="55.50">0:55.5 · P04/F02 Backstage</button>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Multi-Track NLE Timeline Structure (XMEML v4)</h2>
+          <span class="spec-pill">Editable T01 Generator Layer</span>
+        </div>
+        <div class="nle-tracks">
+          <div class="track-row">
+            <div class="track-tag">V2 GFX</div>
+            <div class="track-lane">
+              <div class="clip-block" style="left:1.9%;width:6.6%;background:var(--track-v2);" title="Leeds, 9 July 2016">L3</div>
+              <div class="clip-block" style="left:52.0%;width:5.7%;background:var(--track-v2);" title="Eddie Hall">L3</div>
+              <div class="clip-block" style="left:85.2%;width:4.0%;background:var(--track-v2);" title="Editable T01 Title Card">T01</div>
+            </div>
+          </div>
+          <div class="track-row">
+            <div class="track-tag">V1 Video</div>
+            <div class="track-lane">
+              <div class="clip-block" style="left:0%;width:51.1%;background:var(--track-v1);">F01 · 5-Beat Leeds 500 kg (Treated)</div>
+              <div class="clip-block" style="left:51.3%;width:11.2%;background:#91a7ff;">C01 (Raw)</div>
+              <div class="clip-block" style="left:62.6%;width:22.5%;background:#74c0fc;">S01 · 4 Portraits</div>
+              <div class="clip-block" style="left:89.3%;width:10.7%;background:var(--track-v1);">F02 Backstage</div>
+            </div>
+          </div>
+          <div class="track-row">
+            <div class="track-tag">A1 VO</div>
+            <div class="track-lane">
+              <div class="clip-block" style="left:0%;width:51.1%;background:var(--track-a1);">P01 + P02 Narration (0:00 Start)</div>
+              <div class="clip-block" style="left:62.6%;width:22.5%;background:var(--track-a1);">P03 Narration</div>
+              <div class="clip-block" style="left:89.3%;width:9.7%;background:var(--track-a1);">P04</div>
+            </div>
+          </div>
+          <div class="track-row">
+            <div class="track-tag">A2 Clip</div>
+            <div class="track-lane">
+              <div class="clip-block" style="left:51.3%;width:11.2%;background:var(--track-a2);">C01 Vocal</div>
+            </div>
+          </div>
+          <div class="track-row">
+            <div class="track-tag">A3 Nat</div>
+            <div class="track-lane">
+              <div class="clip-block" style="left:0%;width:51.1%;background:var(--track-a3);">Leeds Crowd &amp; Slam (−18 dB)</div>
+              <div class="clip-block" style="left:89.3%;width:10.7%;background:var(--track-a3);">Low Room</div>
+            </div>
+          </div>
+          <div class="track-row">
+            <div class="track-tag">A4 Bed</div>
+            <div class="track-lane">
+              <div class="clip-block" style="left:0%;width:51.1%;background:var(--track-a4);">Dark Sub Bed</div>
+              <div class="clip-block" style="left:62.6%;width:26.2%;background:var(--track-a4);">Sub + Shutters + T01 Hit</div>
+            </div>
+          </div>
+        </div>
+        <div class="time-ruler">
+          <span>00:00</span>
+          <span>00:15</span>
+          <span>00:32 (C01)</span>
+          <span>00:39 (S01)</span>
+          <span>00:53 (T01)</span>
+          <span>01:02.2</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Edit Guide (v5) Craft Notes</h2>
+          <span class="spec-pill">14/14 Rules Verified</span>
+        </div>
+        <ul class="notes-list">
+          <li><strong>Frame-One Narration &amp; Collapse Sync:</strong> Voice opens at 0:00 over 5 multi-angle Leeds beats and cuts directly to the collapse on “on the arena floor&nbsp;himself” (30.38s).</li>
+          <li><strong>Clean Studio C01 (6.97s):</strong> Pulled from the un-watermarked 00:32:20 full-color R1 studio angle rather than the podcast teaser, removing pauses and first-minute profanity via subtle eye-anchored punch-ins (zero grain&nbsp;filter).</li>
+          <li><strong>Real Archival Portraits (Zero AI):</strong> Authentic competition stills for Hall (2017&nbsp;WSM), Björnsson, Shaw, and untouched 1980s broadcast film texture for Jón Páll&nbsp;Sigmarsson.</li>
+          <li><strong>Restrained T01 → F02 Contrast:</strong> Hard cut into a 2.5s editable title card (sting decays inside card), followed by zero-music backstage medical footage at −14.0&nbsp;LUFS.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const player = document.getElementById("player");
+    const buttons = Array.from(document.querySelectorAll(".beat-btn"));
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = parseFloat(btn.dataset.seek || "0");
+        player.currentTime = t;
+        player.play().catch(() => {});
+        buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
+      });
+    });
+    player.addEventListener("timeupdate", () => {
+      const ct = player.currentTime;
+      let active = buttons[0];
+      for (const btn of buttons) {
+        if (ct >= parseFloat(btn.dataset.seek || "0") - 0.15) active = btn;
+      }
+      buttons.forEach((b) => b.classList.toggle("is-active", b === active));
+    });
+  </script>
+</body>
+</html>
