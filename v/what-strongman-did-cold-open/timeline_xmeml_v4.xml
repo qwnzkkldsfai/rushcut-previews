@@ -3,7 +3,7 @@
 <xmeml version="4">
   <sequence id="seq-what-strongman-did-cold-open">
     <name>What Strongman Did — Cold Open (v5, 1080p30, -14 LUFS)</name>
-    <duration>1908</duration>
+    <duration>1940</duration>
     <rate>
       <timebase>30</timebase>
       <ntsc>FALSE</ntsc>
@@ -56,19 +56,19 @@
           </clipitem>
           <clipitem id="v1-c01">
             <name>C01_Eddie_Hall_R1_Clean_Studio_MicroPush</name>
-            <start>958</start><end>1176</end><in>0</in><out>218</out>
+            <start>958</start><end>1208</end><in>0</in><out>250</out>
             <file id="file-c01"><name>media/seg2_c01.mp4</name><pathurl>file://localhost/media/seg2_c01.mp4</pathurl>
-              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>218</duration></file>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>250</duration></file>
           </clipitem>
           <clipitem id="v1-s01">
             <name>S01_Four_Portraits_Dossier_Eddie_Thor_Shaw_JonPall</name>
-            <start>1176</start><end>1599</end><in>0</in><out>423</out>
+            <start>1208</start><end>1631</end><in>0</in><out>423</out>
             <file id="file-s01"><name>media/seg3_s01.mp4</name><pathurl>file://localhost/media/seg3_s01.mp4</pathurl>
               <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>423</duration></file>
           </clipitem>
           <clipitem id="v1-f02">
             <name>F02_Leeds_Backstage_Medical_Cot_Restrained</name>
-            <start>1674</start><end>1908</end><in>0</in><out>234</out>
+            <start>1706</start><end>1940</end><in>0</in><out>234</out>
             <file id="file-f02"><name>media/seg5_f02.mp4</name><pathurl>file://localhost/media/seg5_f02.mp4</pathurl>
               <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>234</duration></file>
           </clipitem>
@@ -89,7 +89,7 @@
             <name>T01_TITLE_CARD_EDITABLE</name>
             <duration>75</duration>
             <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
-            <start>1599</start><end>1674</end><in>0</in><out>75</out>
+            <start>1631</start><end>1706</end><in>0</in><out>75</out>
             <effect>
               <name>Text</name>
               <effectid>Text</effectid>
@@ -125,11 +125,11 @@
             <name>VO_P01_P02_Leeds_500kg</name>
             <start>0</start><end>958</end><in>0</in><out>958</out>
             <file id="file-a1"><name>stems/A1_vo_narration.wav</name><pathurl>file://localhost/stems/A1_vo_narration.wav</pathurl>
-              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>1908</duration></file>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>1940</duration></file>
           </clipitem>
           <clipitem id="a1-vo-p03">
             <name>VO_P03_Four_Strongmen</name>
-            <start>1176</start><end>1599</end><in>1167</in><out>1590</out>
+            <start>1208</start><end>1631</end><in>1167</in><out>1590</out>
             <file id="file-a1"/>
           </clipitem>
           <clipitem id="a1-vo-p04">
@@ -144,7 +144,7 @@
             <name>C01_Eddie_Hall_Interview_Razor_Cut</name>
             <start>958</start><end>1167</end><in>958</in><out>1167</out>
             <file id="file-a2"><name>stems/A2_c01_interview.wav</name><pathurl>file://localhost/stems/A2_c01_interview.wav</pathurl>
-              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>1908</duration></file>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>1940</duration></file>
           </clipitem>
         </track>
         <!-- A3: Natural Arena Roar (-18dB ducked, hard cut at C01) & F02 Low Backstage Room Tone -->
@@ -153,7 +153,7 @@
             <name>NAT_F01_Leeds_Crowd_And_Bar_Slam_Ducked</name>
             <start>0</start><end>958</end><in>0</in><out>958</out>
             <file id="file-a3"><name>stems/A3_nat_ambience.wav</name><pathurl>file://localhost/stems/A3_nat_ambience.wav</pathurl>
-              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>1908</duration></file>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>1940</duration></file>
           </clipitem>
           <clipitem id="a3-nat-f02">
             <name>NAT_F02_Backstage_Medical_RoomTone_Low</name>
@@ -167,7 +167,7 @@
             <name>SFX_Dark_SubBed_Shutter_And_T01_Hit</name>
             <start>0</start><end>1656</end><in>0</in><out>1656</out>
             <file id="file-a4"><name>stems/A4_sub_texture_sfx.wav</name><pathurl>file://localhost/stems/A4_sub_texture_sfx.wav</pathurl>
-              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>1908</duration></file>
+              <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>1940</duration></file>
           </clipitem>
         </track>
       </audio>
