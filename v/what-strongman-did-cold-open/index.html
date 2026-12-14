@@ -286,6 +286,20 @@
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
+    .deliverable-note {
+      margin-top: 4px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: rgba(216, 194, 146, 0.08);
+      border: 1px solid rgba(216, 194, 146, 0.24);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e5e9f2;
+      text-wrap: pretty;
+    }
+    .deliverable-note strong {
+      color: var(--accent-strong);
+    }
 
     .notes-list {
       margin: 0;
@@ -314,7 +328,7 @@
       <div class="title-group">
         <div class="eyebrow">16:9 Documentary Cold Open · v5 Guide Cut</div>
         <h1>What Strongman Did to Eddie Hall, Thor&nbsp;Björnsson and Brian&nbsp;Shaw</h1>
-        <p class="subtitle">1920×1080 30fps master cut (01:02.2 · −14.0&nbsp;LUFS) covering P01–P04, multi-angle F01, clean studio C01, four-portrait S01, editable T01, and restrained F02&nbsp;aftermath.</p>
+        <p class="subtitle">1920×1080 30fps master cut (01:03.6 · −14.2&nbsp;LUFS) covering P01–P04, bar-loading &amp; multi-angle F01, clean studio C01, dynamic expanding four-portrait S01, editable T01, and restrained F02&nbsp;aftermath.</p>
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="./master_1080p.mp4" download="What_Strongman_Did_Cold_Open_1080p.mp4">Download 1080p MP4</a>
@@ -330,13 +344,13 @@
       </div>
       <div class="beat-bar">
         <span class="beat-label">Jump to Beat:</span>
-        <button class="beat-btn" type="button" data-seek="0">0:00 · P01/F01 Leeds 500 kg</button>
-        <button class="beat-btn" type="button" data-seek="22.25">0:22 · P02 Pull &amp; Nosebleed</button>
-        <button class="beat-btn" type="button" data-seek="30.35">0:30.4 · Arena Floor Collapse</button>
-        <button class="beat-btn" type="button" data-seek="31.94">0:32 · C01 Eddie Studio Hook</button>
-        <button class="beat-btn" type="button" data-seek="38.90">0:39 · P03/S01 Four Portraits</button>
-        <button class="beat-btn" type="button" data-seek="53.00">0:53 · T01 Hard-Cut Title</button>
-        <button class="beat-btn" type="button" data-seek="55.50">0:55.5 · P04/F02 Backstage</button>
+        <button class="beat-btn" type="button" data-seek="0">0:00 · P01/F01 Bar Loading &amp; 500 kg</button>
+        <button class="beat-btn" type="button" data-seek="22.27">0:22.3 · P02 Pull &amp; Nosebleed</button>
+        <button class="beat-btn" type="button" data-seek="30.37">0:30.4 · Arena Floor Collapse</button>
+        <button class="beat-btn" type="button" data-seek="31.94">0:31.9 · C01 Eddie Studio Hook</button>
+        <button class="beat-btn" type="button" data-seek="39.20">0:39.2 · P03/S01 Dynamic Portraits</button>
+        <button class="beat-btn" type="button" data-seek="53.30">0:53.3 · T01 Hard-Cut Title</button>
+        <button class="beat-btn" type="button" data-seek="55.80">0:55.8 · P04/F02 Backstage</button>
       </div>
     </section>
 
@@ -386,20 +400,23 @@
             </div>
           </div>
           <div class="track-row">
-            <div class="track-tag">A4 Bed</div>
+            <div class="track-tag">A4 Score</div>
             <div class="track-lane">
-              <div class="clip-block" style="left:0%;width:51.1%;background:var(--track-a4);">Dark Sub Bed</div>
-              <div class="clip-block" style="left:62.6%;width:26.2%;background:var(--track-a4);">Sub + Shutters + T01 Hit</div>
+              <div class="clip-block" style="left:0%;width:50.2%;background:var(--track-a4);">Dark Cello &amp; Pulse (−22 dB)</div>
+              <div class="clip-block" style="left:61.6%;width:26.1%;background:var(--track-a4);">Cello + Shutters + T01 Hit</div>
             </div>
           </div>
         </div>
         <div class="time-ruler">
           <span>00:00</span>
           <span>00:15</span>
-          <span>00:32 (C01)</span>
-          <span>00:39 (S01)</span>
-          <span>00:53 (T01)</span>
-          <span>01:02.2</span>
+          <span>00:31.9 (C01)</span>
+          <span>00:39.2 (S01)</span>
+          <span>00:53.3 (T01)</span>
+          <span>01:03.6</span>
+        </div>
+        <div class="deliverable-note">
+          <strong>Full Project Handoff Package:</strong> Final delivery includes the complete collected source media bundle alongside a standalone editable Premiere&nbsp;Pro / DaVinci&nbsp;Resolve <strong>XMEML&nbsp;v4</strong> multi-track timeline package (independent editable T01 title layer + discrete 48&nbsp;kHz WAV&nbsp;stems).
         </div>
       </div>
 
@@ -409,10 +426,10 @@
           <span class="spec-pill">14/14 Rules Verified</span>
         </div>
         <ul class="notes-list">
-          <li><strong>Frame-One Narration &amp; Collapse Sync:</strong> Voice opens at 0:00 over 5 multi-angle Leeds beats and cuts directly to the collapse on “on the arena floor&nbsp;himself” (30.38s).</li>
-          <li><strong>Clean Studio C01 (6.97s):</strong> Pulled from the un-watermarked 00:32:20 full-color R1 studio angle rather than the podcast teaser, removing pauses and first-minute profanity via subtle eye-anchored punch-ins (zero grain&nbsp;filter).</li>
-          <li><strong>Real Archival Portraits (Zero AI):</strong> Authentic competition stills for Hall (2017&nbsp;WSM), Björnsson, Shaw, and untouched 1980s broadcast film texture for Jón Páll&nbsp;Sigmarsson.</li>
-          <li><strong>Restrained T01 → F02 Contrast:</strong> Hard cut into a 2.5s editable title card (sting decays inside card), followed by zero-music backstage medical footage at −14.0&nbsp;LUFS.</li>
+          <li><strong>Frame-One Loading Close-Up &amp; Collapse Sync:</strong> Voice opens at 0:00 over red Eleiko plates sliding onto the bar, sharp spotlighted 500&nbsp;kg setup, verbatim “Leeds, 9 July 2016 — 500&nbsp;kg” plate, and word-locked collapse on “on the arena floor&nbsp;himself” (30.38s).</li>
+          <li><strong>Seamless Studio C01 (7.27s):</strong> Cut from the un-watermarked 00:32:20 full-color R1 studio angle, preserving continuous lip sync via smooth micro-ducking and inter-sentence 4% eye-anchored punch-ins (zero grain&nbsp;filter).</li>
+          <li><strong>Dynamic Re-Centering Portraits (Zero AI):</strong> Expands from centered single portrait to symmetric 2-up, 3-up, and 4-up precisely on each name onset, preserving original 1980s analog film texture for Jón Páll&nbsp;Sigmarsson.</li>
+          <li><strong>Restrained T01 → F02 Contrast:</strong> Pure black cold-white title card (2.5s, sting decays inside card), hard-cut to zero-music backstage medical footage with a 2.0s room-tone hold and smooth fade-to-black (−14.2&nbsp;LUFS).</li>
         </ul>
       </div>
     </section>
