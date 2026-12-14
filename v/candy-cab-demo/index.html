@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>Candy Cab — 31s Safe-Zone Hype Cut Preview | RushCut</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08090d;
+      --panel: #11141d;
+      --panel-alt: #171b27;
+      --border: rgba(255, 255, 255, 0.09);
+      --gold-border: rgba(255, 184, 0, 0.36);
+      --text: #f5f7fb;
+      --muted: #9aa3b5;
+      --gold: #ffb800;
+      --gold-hover: #ffc933;
+      --ink-dark: #110d02;
+      --tt-red: #fe2c55;
+      --tt-cyan: #25f4ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 22% 10%, rgba(37, 244, 238, 0.09), transparent 42%),
+        radial-gradient(circle at 80% 90%, rgba(255, 184, 0, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      padding: 24px 20px 44px;
+    }
+    .shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) minmax(300px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .control-deck {
+      width: 100%;
+      max-width: 393px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: #0d1018;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 13px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .mode-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .mode-btn:hover {
+      color: var(--text);
+    }
+    .mode-btn.is-active {
+      background: linear-gradient(180deg, rgba(255, 184, 0, 0.22), rgba(255, 184, 0, 0.12));
+      color: #fff3cf;
+      box-shadow: 0 0 0 1px rgba(255, 184, 0, 0.45) inset;
+    }
+    .sim-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      background: rgba(17, 20, 29, 0.92);
+      border: 1px solid rgba(255, 184, 0, 0.24);
+      font-size: 11.5px;
+      color: #d6dce8;
+    }
+    .sim-toolbar.is-visible {
+      display: flex;
+    }
+    .sim-rate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sim-rate-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tt-red);
+      box-shadow: 0 0 8px var(--tt-red);
+    }
+    .guide-toggle-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 184, 0, 0.36);
+      background: rgba(255, 184, 0, 0.1);
+      color: #ffe294;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .guide-toggle-btn[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink-dark);
+    }
+
+    /* Studio HD vs iPhone 393x852 Phone Chassis */
+    .player-card {
+      width: 100%;
+      max-width: 393px;
+      background: #040508;
+      border-radius: 22px;
+      padding: 10px;
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      position: relative;
+      transition: border-radius 0.2s ease, padding 0.2s ease;
+    }
+    .phone-viewport {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+    }
+    .player-card.is-sim {
+      padding: 8px;
+      border-radius: 42px;
+      border-color: rgba(255, 255, 255, 0.18);
+      background: #07080c;
+    }
+    .player-card.is-sim .phone-viewport {
+      aspect-ratio: 393 / 852;
+      border-radius: 34px;
+    }
+
+    /* Upper 90.2582% (769 / 852 pt) = Video Stage */
+    .video-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+    .player-card.is-sim .video-stage {
+      height: 90.258216%;
+      flex: 0 0 90.258216%;
+      cursor: pointer;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+      object-fit: contain;
+    }
+    .player-card.is-sim video {
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    /* Lower 9.7418% (83 / 852 pt) = Fixed TikTok Bottom Navigation Bar */
+    .tt-bottom-nav {
+      display: none;
+      width: 100%;
+      height: 9.741784%;
+      flex: 0 0 9.741784%;
+      background: #000000;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 8px 6px;
+      user-select: none;
+      pointer-events: none;
+    }
+    .player-card.is-sim .tt-bottom-nav {
+      display: flex;
+    }
+    .tt-nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+    .tt-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .tt-tab.is-current {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .tt-tab svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+    .tt-plus-pill {
+      width: 42px;
+      height: 27px;
+      margin: 0 auto;
+      border-radius: 8px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      color: #000000;
+      box-shadow: -3px 0 0 var(--tt-cyan), 3px 0 0 var(--tt-red);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .tt-home-indicator {
+      width: 34%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      margin: 0 auto 1px;
+    }
+
+    /* TikTok App In-Stage Overlays */
+    .tt-stage-ui {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .player-card.is-sim .tt-stage-ui {
+      display: block;
+    }
+
+    /* Top Bar: 7.8125% of stage height (150px / 1920px) */
+    .tt-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7.8125%;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.22) 68%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 14px 4px;
+    }
+    .tt-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+    .tt-status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+    }
+    .tt-feed-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .tt-live-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 1px 4px;
+      border: 1.2px solid rgba(255, 255, 255, 0.82);
+      border-radius: 4px;
+      color: #fff;
+    }
+    .tt-tabs-center {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    }
+    .tt-tabs-center .dim {
+      color: rgba(255, 255, 255, 0.64);
+    }
+    .tt-tabs-center .active {
+      color: #ffffff;
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .tt-tabs-center .active::after {
+      content: "";
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 2px;
+      background: #ffffff;
+    }
+
+    .tt-Interactive-pills {
+      position: absolute;
+      top: 8.4%;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .tt-mute-pill,
+    .tt-mobile-floating-bar button {
+      pointer-events: auto;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 12, 18, 0.68);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tt-mobile-floating-bar {
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+    .tt-mobile-floating-bar button.is-on {
+      background: rgba(255, 184, 0, 0.92);
+      border-color: var(--gold);
+      color: var(--ink-dark);
+    }
+
+    /* Right Interaction Rail: width 11.1111% (~120px / 1080px), vertical 43% - 88% */
+    .tt-right-rail {
+      position: absolute;
+      right: 0;
+      top: 43%;
+      height: 45%;
+      width: 11.1111%;
+      min-width: 43px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 4px;
+    }
+    .tt-avatar-wrap {
+      position: relative;
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      border: 1.8px solid #ffffff;
+      background: radial-gradient(circle at 30% 30%, #25f4ee, #6b21ff);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      margin-bottom: 4px;
+    }
+    .tt-avatar-plus {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--tt-red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 15px;
+      text-align: center;
+    }
+    .tt-action-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    .tt-action-item svg {
+      width: 24px;
+      height: 24px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+    }
+    .tt-disc {
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #25f4ee 0 22%, #191b22 24% 62%, #2f3340 64% 100%);
+      border: 2px solid #262932;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      animation: spinDisc 5s linear infinite;
+    }
+    @keyframes spinDisc {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Bottom Native Caption Area: exact 17.1875% of stage height (330px / 1920px) */
+    .tt-bottom-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 17.1875%;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.48) 32%, rgba(0, 0, 0, 0.82) 100%);
+      padding: 10px 52px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 5px;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+    .tt-author-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .tt-author-time {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .tt-copy-lines {
+      font-size: 12.2px;
+      line-height: 1.34;
+      color: rgba(255, 255, 255, 0.95);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tt-copy-tags {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .tt-music-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .tt-music-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tt-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.24);
+      z-index: 7;
+    }
+    .tt-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+    }
+
+    .tt-pause-badge {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.48);
+      display: none;
+      place-items: center;
+      z-index: 6;
+    }
+    .tt-pause-badge.is-shown {
+      display: grid;
+    }
+    .tt-pause-badge svg {
+      width: 24px;
+      height: 24px;
+      fill: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Safe-Zone Guide Overlay */
+    .tt-safezone-guide {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .player-card.is-sim.show-guide .tt-safezone-guide {
+      display: block;
+    }
+    .tt-safe-box {
+      position: absolute;
+      top: 7.8125%;
+      bottom: 17.1875%;
+      left: 2px;
+      right: 11.1111%;
+      border: 1.6px dashed rgba(255, 184, 0, 0.95);
+      background: rgba(255, 184, 0, 0.03);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+    }
+    .tt-safe-tag {
+      position: absolute;
+      background: rgba(17, 13, 2, 0.86);
+      border: 1px solid rgba(255, 184, 0, 0.78);
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .tt-safe-tag.tag-top { top: 38px; right: 6px; }
+    .tt-safe-tag.tag-bottom { bottom: 4px; left: 6px; }
+    .tt-safe-tag.tag-right { bottom: 4px; right: 6px; }
+    .tt-safe-tag.tag-crop { top: 38px; left: 6px; color: #ffe59e; }
+
+    /* Right-hand Details & Download Card */
+    .details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid rgba(255, 184, 0, 0.28);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 31px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .spec-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .spec-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .spec-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .sim-honest-callout {
+      margin: 0 0 20px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 184, 0, 0.07);
+      border: 1px solid rgba(255, 184, 0, 0.26);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e6ebf5;
+      text-wrap: pretty;
+    }
+    .sim-honest-callout strong {
+      color: var(--gold);
+    }
+    .notes {
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+      color: #d6dce8;
+      line-height: 1.5;
+    }
+    .notes li {
+      position: relative;
+      padding-left: 18px;
+      text-wrap: pretty;
+    }
+    .notes li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--ink-dark);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+    .foot-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .details {
+        padding: 22px 18px;
+      }
+    }
+    @media (max-width: 430px) {
+      body.sim-active-body {
+        padding: 0 0 32px;
+      }
+      body.sim-active-body .control-deck {
+        display: none;
+      }
+      body.sim-active-body .left-col {
+        gap: 0;
+      }
+      body.sim-active-body .player-card.is-sim {
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      body.sim-active-body .player-card.is-sim .phone-viewport {
+        border-radius: 0;
+      }
+      body.sim-active-body .tt-mobile-floating-bar {
+        display: inline-flex;
+      }
+      body.sim-active-body .details {
+        margin: 16px 14px 0;
+      }
+      .specs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="left-col">
+      <div class="control-deck" aria-label="Preview Mode Switcher">
+        <div class="mode-switch" role="tablist">
+          <button type="button" class="mode-btn is-active" id="btnModeStudio" role="tab" aria-selected="true" data-mode="studio">
+            Studio HD (8.6M · 9:16)
+          </button>
+          <button type="button" class="mode-btn" id="btnModeTiktok" role="tab" aria-selected="false" data-mode="tiktok">
+            TikTok Mobile Sim (3.1M)
+          </button>
+        </div>
+        <div class="sim-toolbar" id="simToolbar">
+          <span class="sim-rate-pill"><span class="sim-rate-dot"></span>3.1M 2nd-Gen Stream · 19.5:9</span>
+          <button type="button" class="guide-toggle-btn" id="btnSafeZone" aria-pressed="false">
+            Safe-Zone Guide: OFF
+          </button>
+        </div>
+      </div>
+
+      <section class="player-card" id="playerCard" aria-label="Vertical Short Preview Player">
+        <div class="phone-viewport" id="phoneViewport">
+          <div class="video-stage" id="videoStage">
+            <video id="previewVideo" playsinline controls preload="auto" poster="poster_01s_hd.jpg" src="./showcase.mp4"></video>
+
+            <div class="tt-safezone-guide" id="safeZoneGuide" aria-hidden="true">
+              <div class="tt-safe-box" id="safeZoneBox">
+                <span class="tt-safe-tag tag-crop">49px Side Crop (4.57%)</span>
+                <span class="tt-safe-tag tag-top">Top 150px</span>
+                <span class="tt-safe-tag tag-bottom">Bottom 330px Safe Line</span>
+                <span class="tt-safe-tag tag-right">Right 120px</span>
+              </div>
+            </div>
+
+            <div class="tt-stage-ui" id="ttStageUi" aria-hidden="true">
+              <div class="tt-top-bar">
+                <div class="tt-status-row">
+                  <span>9:41</span>
+                  <span class="tt-status-icons">5G · 100%</span>
+                </div>
+                <div class="tt-feed-nav">
+                  <span class="tt-live-badge">LIVE</span>
+                  <div class="tt-tabs-center">
+                    <span class="dim">Following</span>
+                    <span class="active">For You</span>
+                  </div>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="tt-Interactive-pills">
+                <button type="button" class="tt-mute-pill" id="btnSimMute">Sound On</button>
+                <div class="tt-mobile-floating-bar">
+                  <button type="button" id="btnMobileGuide">Guide: OFF</button>
+                  <button type="button" id="btnMobileStudio">Studio HD</button>
+                </div>
+              </div>
+
+              <div class="tt-pause-badge" id="ttPauseBadge">
+                <svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19"></polygon></svg>
+              </div>
+
+              <div class="tt-right-rail" id="ttRightRail">
+                <div class="tt-avatar-wrap">
+                  CC
+                  <span class="tt-avatar-plus">+</span>
+                </div>
+                <div class="tt-action-item">
+                  <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  <span>18.4K</span>
+                </div>
+                <div class="tt-action-item">
+                  <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z"/></svg>
+                  <span>412</span>
+                </div>
+                <div class="tt-action-item">
+                  <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+                  <span>2,310</span>
+                </div>
+                <div class="tt-action-item">
+                  <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/></svg>
+                  <span>845</span>
+                </div>
+                <div class="tt-disc"></div>
+              </div>
+
+              <div class="tt-bottom-caption" id="ttBottomCaption">
+                <div class="tt-author-row" id="ttAuthorHandle">
+                  <span>@playcandycab</span>
+                  <span class="tt-author-time">· 2h</span>
+                </div>
+                <div class="tt-copy-lines">
+                  Guess the crayon drawing in 10 seconds to win candy 🍬🚕 <span class="tt-copy-tags">#candycab #ubertrivia</span>
+                </div>
+                <div class="tt-music-row">
+                  <span>♫</span>
+                  <span class="tt-music-text">Original sound - Play Candy Cab</span>
+                </div>
+              </div>
+
+              <div class="tt-progress-track">
+                <div class="tt-progress-fill" id="ttProgressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="tt-bottom-nav" id="ttBottomNav" aria-hidden="true">
+            <div class="tt-nav-tabs">
+              <div class="tt-tab is-current">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+                <span>Home</span>
+              </div>
+              <div class="tt-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.5.3 4.5 2.2 4.5 4.8"/></svg>
+                <span>Friends</span>
+              </div>
+              <div class="tt-tab">
+                <div class="tt-plus-pill">+</div>
+              </div>
+              <div class="tt-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 10h8"/></svg>
+                <span>Inbox</span>
+              </div>
+              <div class="tt-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6.8 8-6.8s8 3 8 6.8"/></svg>
+                <span>Profile</span>
+              </div>
+            </div>
+            <div class="tt-home-indicator"></div>
+          </nav>
+        </div>
+      </section>
+    </div>
+
+    <section class="details">
+      <div class="eyebrow">Candy Cab Hype Reel · Ready for Review</div>
+      <h1>Candy Cab — 6-Round Hype Cut (31s)</h1>
+      <p class="subtitle">Re-cut from your Harvard ride reel to spotlight the 10-second countdown game mechanic, with every crayon card, live timer, and spoken caption lifted clear of mobile app overlays.</p>
+
+      <div class="specs">
+        <div class="spec-item">
+          <div class="spec-label">Format &amp; Frame Rate</div>
+          <div class="spec-val">1080 × 1920 · 30 fps</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Game-Show HUD</div>
+          <div class="spec-val">Live 10s Countdown + Win SFX</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Safe-Zone Layout</div>
+          <div class="spec-val">Elevated Cards · Zero UI Overlap</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Audio &amp; Captions</div>
+          <div class="spec-val">-14.0 LUFS Stereo · Word-Pop</div>
+        </div>
+      </div>
+
+      <div class="sim-honest-callout">
+        <strong>Original vs. Improved Cut:</strong> The original 59s edit placed crayon drawings down to y=1803 px inside the bottom app caption zone with no countdown bar or spoken captions. This 31s cut elevates every card, adds an animated 10-second countdown bar with tick/chime SFX, tightens dead pauses, and previews the 3.1 Mbps mobile stream on a 393 × 852 frame.
+      </div>
+
+      <ul class="notes">
+        <li><strong>Animated 10-second countdown + SFX:</strong> A live countdown bar above each drawing ticks down in real time and flashes green with a chime sting the instant riders nail the answer.</li>
+        <li><strong>Zero TikTok &amp; Shorts UI collision:</strong> Crayon cards and word-pop captions sit cleanly inside the central safe zone, clear of the bottom 330 pt caption area, right action icons, and 19.5:9 edge crop.</li>
+        <li><strong>Tighter pacing &amp; -14 LUFS loudness:</strong> Jumps straight into Round 1 without dead air, blends the lower frame with a subtle cab-glow backdrop instead of black bars, and evens out voices to -14.0 LUFS.</li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn-primary" href="./master_15m.mp4" download="candycab_harvard_31s_9x16_MASTER.mp4">Download Master MP4</a>
+        <a class="btn-secondary" href="./showcase.mp4" download="candycab_harvard_31s_9x16_web.mp4">Download Web Copy</a>
+      </div>
+
+      <p class="foot-note">Compare Studio HD (8.6 Mbps) against the 3.1 Mbps TikTok Mobile Sim stream at any paused frame above, or turn on Safe-Zone Guide to verify clearance.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SRCS = {
+        studio: "./showcase.mp4",
+        tiktok: "./tiktok_sim.mp4"
+      };
+      const video = document.getElementById("previewVideo");
+      const playerCard = document.getElementById("playerCard");
+      const videoStage = document.getElementById("videoStage");
+      const btnStudio = document.getElementById("btnModeStudio");
+      const btnTiktok = document.getElementById("btnModeTiktok");
+      const simToolbar = document.getElementById("simToolbar");
+      const btnSafeZone = document.getElementById("btnSafeZone");
+      const btnSimMute = document.getElementById("btnSimMute");
+      const btnMobileGuide = document.getElementById("btnMobileGuide");
+      const btnMobileStudio = document.getElementById("btnMobileStudio");
+      const pauseBadge = document.getElementById("ttPauseBadge");
+      const progressFill = document.getElementById("ttProgressFill");
+
+      let currentMode = "studio";
+      let guideOn = false;
+      let switchSeq = 0;
+      let manualTapPaused = false;
+
+      function syncMuteLabel() {
+        btnSimMute.textContent = video.muted ? "Muted" : "Sound On";
+      }
+
+      function syncPauseBadge() {
+        if (currentMode === "tiktok" && video.paused && manualTapPaused) {
+          pauseBadge.classList.add("is-shown");
+        } else {
+          pauseBadge.classList.remove("is-shown");
+        }
+      }
+
+      function syncProgress() {
+        if (video.duration > 0) {
+          const pct = Math.min(100, Math.max(0, (video.currentTime / video.duration) * 100));
+          progressFill.style.width = pct.toFixed(2) + "%";
+        }
+      }
+
+      function setSafeZone(nextOn) {
+        guideOn = Boolean(nextOn);
+        playerCard.classList.toggle("show-guide", guideOn);
+        btnSafeZone.setAttribute("aria-pressed", guideOn ? "true" : "false");
+        btnSafeZone.textContent = guideOn ? "Safe-Zone Guide: ON" : "Safe-Zone Guide: OFF";
+        btnMobileGuide.classList.toggle("is-on", guideOn);
+        btnMobileGuide.textContent = guideOn ? "Guide: ON" : "Guide: OFF";
+      }
+
+      function swapSourceFrameExact(nextMode) {
+        if (nextMode === currentMode) {
+          return Promise.resolve();
+        }
+        const seq = ++switchSeq;
+        const savedTime = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+        const wasPaused = video.paused;
+        const wasMuted = video.muted;
+        currentMode = nextMode;
+
+        const isSim = nextMode === "tiktok";
+        document.body.classList.toggle("sim-active-body", isSim);
+        playerCard.classList.toggle("is-sim", isSim);
+        simToolbar.classList.toggle("is-visible", isSim);
+        btnStudio.classList.toggle("is-active", !isSim);
+        btnStudio.setAttribute("aria-selected", !isSim ? "true" : "false");
+        btnTiktok.classList.toggle("is-active", isSim);
+        btnTiktok.setAttribute("aria-selected", isSim ? "true" : "false");
+
+        if (isSim) {
+          video.removeAttribute("controls");
+        } else {
+          video.setAttribute("controls", "");
+        }
+
+        return new Promise((resolve) => {
+          const finish = () => {
+            if (seq !== switchSeq) {
+              resolve();
+              return;
+            }
+            video.muted = wasMuted;
+            syncMuteLabel();
+            syncProgress();
+            if (!wasPaused) {
+              video.play().catch(() => {}).finally(() => {
+                syncPauseBadge();
+                resolve();
+              });
+            } else {
+              video.pause();
+              syncPauseBadge();
+              resolve();
+            }
+          };
+
+          const onLoadedMeta = () => {
+            if (seq !== switchSeq) {
+              resolve();
+              return;
+            }
+            const maxT = video.duration > 0.05 ? video.duration - 0.02 : savedTime;
+            const target = Math.max(0, Math.min(savedTime, maxT));
+            if (Math.abs(video.currentTime - target) < 0.005) {
+              if (video.readyState >= 2) {
+                finish();
+              } else {
+                video.addEventListener("loadeddata", finish, { once: true });
+              }
+              return;
+            }
+            video.addEventListener("seeked", () => {
+              if (video.readyState >= 2) {
+                finish();
+              } else {
+                video.addEventListener("loadeddata", finish, { once: true });
+              }
+            }, { once: true });
+            video.currentTime = target;
+          };
+
+          video.pause();
+          video.muted = wasMuted;
+          video.addEventListener("loadedmetadata", onLoadedMeta, { once: true });
+          video.src = SRCS[nextMode];
+          video.load();
+        });
+      }
+
+      btnStudio.addEventListener("click", () => { swapSourceFrameExact("studio"); });
+      btnTiktok.addEventListener("click", () => { swapSourceFrameExact("tiktok"); });
+      btnMobileStudio.addEventListener("click", (e) => {
+        e.stopPropagation();
+        swapSourceFrameExact("studio");
+      });
+      btnSafeZone.addEventListener("click", () => { setSafeZone(!guideOn); });
+      btnMobileGuide.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setSafeZone(!guideOn);
+      });
+      btnSimMute.addEventListener("click", (e) => {
+        e.stopPropagation();
+        video.muted = !video.muted;
+        syncMuteLabel();
+      });
+
+      videoStage.addEventListener("click", (e) => {
+        if (currentMode !== "tiktok") return;
+        if (e.target.closest("button")) return;
+        if (video.paused) {
+          manualTapPaused = false;
+          video.play().catch(() => {});
+        } else {
+          manualTapPaused = true;
+          video.pause();
+        }
+      });
+
+      video.addEventListener("timeupdate", syncProgress);
+      video.addEventListener("play", () => { manualTapPaused = false; syncPauseBadge(); });
+      video.addEventListener("pause", syncPauseBadge);
+      video.addEventListener("volumechange", syncMuteLabel);
+
+      window.__rushcutSim = {
+        setMode: (m) => swapSourceFrameExact(m),
+        setSafeZone: (on) => { setSafeZone(on); },
+        seekExact: (sec) => new Promise((resolve) => {
+          video.pause();
+          const go = () => {
+            const onDone = () => {
+              syncProgress();
+              syncPauseBadge();
+              requestAnimationFrame(() => requestAnimationFrame(resolve));
+            };
+            if (Math.abs(video.currentTime - sec) < 0.004 && video.readyState >= 2) {
+              onDone();
+              return;
+            }
+            video.addEventListener("seeked", () => {
+              if (video.readyState >= 2) {
+                onDone();
+              } else {
+                video.addEventListener("loadeddata", onDone, { once: true });
+              }
+            }, { once: true });
+            video.currentTime = sec;
+          };
+          if (video.readyState >= 1) {
+            go();
+          } else {
+            video.addEventListener("loadedmetadata", go, { once: true });
+          }
+        })
+      };
+    })();
+  </script>
+</body>
+</html>
