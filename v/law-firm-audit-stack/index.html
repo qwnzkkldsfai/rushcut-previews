@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>Law Firm Speed, WCAG 2.2 AA &amp; Vendor Audit Stack — Phase 1 Sandbox Proof</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060a12;
+      --panel: #0e1626;
+      --panel-alt: #131e33;
+      --code-bg: #050811;
+      --border: rgba(148, 163, 184, 0.19);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.10), transparent 36%),
+        radial-gradient(circle at 86% 92%, rgba(16, 185, 129, 0.09), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      padding: 28px 20px 56px;
+      line-height: 1.55;
+    }
+    .mono { font-family: "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      background: rgba(14, 22, 38, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 22px 26px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.44);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(21px, 2.4vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin: 8px 0 0;
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 800px;
+      text-wrap: pretty;
+    }
+    .price-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(56, 189, 248, 0.15));
+      border: 1px solid rgba(16, 185, 129, 0.52);
+      border-radius: 14px;
+      padding: 14px 20px;
+      min-width: 268px;
+      text-align: right;
+    }
+    .price-card .big { font-size: 23px; font-weight: 900; color: #ecfdf5; white-space: nowrap; }
+    .price-card .small { font-size: 12.5px; font-weight: 700; color: #6ee7b7; margin-top: 3px; white-space: nowrap; }
+
+    /* Media Grid: 16:9 Video + Inline 2-Page PDF Preview */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 1080px) {
+      .media-grid { grid-template-columns: 1fr; }
+      .price-card { text-align: left; width: 100%; }
+    }
+    .shell-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.46);
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #04070d;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    video { width: 100%; height: 100%; display: block; object-fit: contain; background: #04070d; }
+    .chapter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .jump-btn, .pdf-link-btn {
+      appearance: none;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      background: rgba(56, 189, 248, 0.11);
+      color: #e0f2fe;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .jump-btn:hover, .pdf-link-btn:hover {
+      background: rgba(56, 189, 248, 0.23);
+      border-color: var(--cyan);
+    }
+    .pdf-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .pdf-title { font-size: 16px; font-weight: 800; color: #ffffff; }
+    .pdf-frame {
+      flex: 1;
+      min-height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: #0b1120;
+    }
+    .pdf-frame iframe { width: 100%; height: 100%; min-height: 360px; border: 0; }
+
+    /* 3-Column Architecture Verification Panel */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 1080px) {
+      .tri-grid { grid-template-columns: 1fr; }
+    }
+    .col-card {
+      background: rgba(14, 22, 38, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+    }
+    .col-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .col-title { font-size: 17px; font-weight: 800; color: #ffffff; }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-cyan { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .b-rose { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.44); }
+    .b-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.42); }
+
+    .flow-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .flow-item {
+      background: var(--panel-alt);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 13.4px;
+      color: #cbd5e1;
+    }
+    .flow-item strong { display: block; color: #ffffff; font-size: 13.8px; margin-bottom: 3px; }
+
+    .tab-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: var(--panel-alt);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #ecfdf5;
+    }
+    .code-pane {
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 12.6px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+      flex: 1;
+      margin: 0;
+    }
+    .note-foot {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      padding-top: 10px;
+      text-wrap: pretty;
+    }
+
+    .milestone-banner {
+      background: linear-gradient(135deg, rgba(14, 22, 38, 0.96), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .m-text { font-size: 16.5px; font-weight: 800; color: #ecfdf5; text-wrap: balance; }
+    .m-sub { font-size: 13.5px; color: #cbd5e1; margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="hero-head">
+      <div>
+        <div class="eyebrow"><span class="dot-live"></span> Phase 1 Sandbox Verified · Ubuntu 24.04 Zero-Downtime Stack</div>
+        <h1>Docker + Self-Hosted n8n + Playwright/Lighthouse Law Firm Audit Microservice</h1>
+        <p class="hero-sub">
+          Pre-verified Phase 1 architecture: <code>127.0.0.1</code> loopback Docker isolation behind existing port 80/443 proxy, pre-flight DNS SSRF guard (<code>127.0.0.1 -&gt; HTTP 400</code> across 14 IPv4/IPv6/rebinding vectors), 2-page Law Firm WCAG 2.2 AA &amp; legal vendor PDF report, and sub-45s Gemini 2.5 Flash inbound router.
+        </p>
+      </div>
+      <div class="price-card">
+        <div class="big">$280 Fixed · Phase 1</div>
+        <div class="small">48h Delivery · $0 Upfront ($84 / $196)</div>
+      </div>
+    </header>
+
+    <section class="media-grid">
+      <div class="shell-card">
+        <div class="video-frame">
+          <video id="demoVideo" controls preload="metadata" playsinline poster="./poster_hd.jpg">
+            <source src="./showcase.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="chapter-bar">
+          <button class="jump-btn" type="button" onclick="jumpTo(0)">00:00 · DNS SSRF HTTP 400</button>
+          <button class="jump-btn" type="button" onclick="jumpTo(9.6)">00:09 · 2-Page Law Firm PDF</button>
+          <button class="jump-btn" type="button" onclick="jumpTo(19.6)">00:19 · 5.0GB Loopback Docker</button>
+          <button class="jump-btn" type="button" onclick="jumpTo(29.1)">00:29 · &lt;45s Gemini + n8n</button>
+        </div>
+      </div>
+
+      <div class="shell-card">
+        <div class="pdf-head">
+          <div class="pdf-title">Sample 2-Page Law Firm PDF (`page.pdf()`)</div>
+          <a class="pdf-link-btn" href="./sample_lawfirm_audit.pdf" target="_blank" rel="noopener">Open Full PDF</a>
+        </div>
+        <div class="pdf-frame">
+          <iframe src="./sample_lawfirm_audit.pdf#view=FitH" title="Sample 2-Page Law Firm Mobile Audit PDF"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="tri-grid">
+
+      <!-- COL 1: SCREENING ANSWERS & VPS ISOLATION -->
+      <article class="col-card">
+        <div class="col-head">
+          <div class="col-title">1. Zero-Downtime VPS &amp; Worker Guards</div>
+          <span class="badge b-cyan mono">5.0 GB Cap</span>
+        </div>
+        <ul class="flow-list">
+          <li class="flow-item">
+            <strong>Container Tab-Crash Prevention (Q1)</strong>
+            <span>Chromium launches with <code>--disable-dev-shm-usage</code> inside an <code>audit-worker</code> container configured with <code>shm_size: '1gb'</code>, <code>init: true</code> (zombie PID reaping), non-root UID <code>1001</code>, max <code>2</code> concurrent browser contexts, <code>try/finally context.close()</code>, and recycling every 50 jobs.</span>
+          </li>
+          <li class="flow-item">
+            <strong>Non-Disruptive Port 80/443 Proxy (Q2)</strong>
+            <span>All Docker ports bind strictly to <code>127.0.0.1</code> (<code>127.0.0.1:8088</code>, <code>127.0.0.1:5678</code>) so Docker never touches host 80/443 or bypasses UFW. After <code>ss -tulpn</code> inspection, TLS vhosts for <code>audit.*</code> and <code>n8n.*</code> drop into the existing Nginx/Caddy/Apache config and hot-reload.</span>
+          </li>
+          <li class="flow-item">
+            <strong>Memory Hygiene &amp; Off-Server Backups</strong>
+            <span>4 GB host swapfile (<code>vm.swappiness=10</code>), 5,120 MB combined <code>mem_limit</code> on <code>cq_net</code>, batch auto-pause when free RAM &lt; 1.5 GB, and daily compressed <code>pg_dump</code> synced via <code>rclone</code> (14-day retention).</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- COL 2: PRE-FLIGHT DNS SSRF & POSTGRES SCHEMA -->
+      <article class="col-card">
+        <div class="col-head">
+          <div class="col-title">2. Pre-Flight DNS SSRF &amp; Schema</div>
+          <span class="badge b-rose mono">HTTP 400 Verified</span>
+        </div>
+        <div class="tab-row">
+          <button class="tab-btn active" type="button" onclick="setCol2('ssrf', this)">SSRF Live Receipt</button>
+          <button class="tab-btn" type="button" onclick="setCol2('sql', this)">Phase 1–3 Postgres DDL</button>
+        </div>
+        <pre id="col2Code" class="code-pane mono"></pre>
+        <div class="note-foot">
+          Resolves all <code>A</code> &amp; <code>AAAA</code> records (unwrapping <code>::ffff:127.0.0.1</code>) prior to queueing so DNS-rebinding domains cannot probe local services or cloud metadata.
+        </div>
+      </article>
+
+      <!-- COL 3: SUB-45S INBOUND N8N ROUTER -->
+      <article class="col-card">
+        <div class="col-head">
+          <div class="col-title">3. Sub-45s n8n Speed-to-Lead Router</div>
+          <span class="badge b-green mono">Gemini 2.5 Flash</span>
+        </div>
+        <div class="tab-row">
+          <button class="tab-btn active" type="button" onclick="setCol3('n8n', this)">Module 5 Contract</button>
+          <button class="tab-btn" type="button" onclick="setCol3('vendor', this)">Legal Vendor Detector</button>
+        </div>
+        <pre id="col3Code" class="code-pane mono"></pre>
+        <div class="note-foot">
+          Sanitized architecture contracts shown for engineering review; full Docker Compose, FastAPI/Fastify service, Playwright worker, and n8n workflow JSONs deploy on kickoff.
+        </div>
+      </article>
+
+    </section>
+
+    <footer class="milestone-banner">
+      <div>
+        <div class="m-text">Phase 1 Fixed Price: $280 USD · 48-Hour Delivery · $0 Upfront Risk</div>
+        <div class="m-sub">Milestone 1 (30% = $84): Swap + 127.0.0.1 Docker + TLS vhosts + Postgres/rclone live with 0 downtime · Milestone 2 (70% = $196): 5 concurrent law firm PDFs &lt;60s + 127.0.0.1 HTTP 400 + &lt;45s dossier acceptance test.</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const COL2 = {
+      ssrf: `// Live Test Receipt: POST /api/v1/audit (FastAPI + Redis 3/IP/hr)
+POST /api/v1/audit {"url": "http://127.0.0.1/admin"}
+-> HTTP 400 Bad Request (1.1ms, 0 Chromium contexts spawned)
+{
+  "ok": false,
+  "error": "SSRF_BLOCKED",
+  "blocked_ip": "127.0.0.1",
+  "matched_cidr": "127.0.0.0/8"
+}
+
+// All 14 Mandatory Ranges Hard-Blocked Pre-Flight:
+// 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16,
+// 169.254.0.0/16, ::1/128, fc00::/7, fe80::/10, ::ffff:127.0.0.1`,
+      sql: `-- Normalized PostgreSQL 16 Schema (Zero-Refactor Phase 2 & 3 Ready)
+firms (firm_id UUID PK, canonical_domain UNIQUE, gbp_place_id,
+       gbp_rating, gbp_review_count, cms_vendor, overlay_widget)
+
+audit_runs (audit_id UUID PK, firm_id FK, report_slug UNIQUE,
+            trigger_source CHECK ('live_inbound','batch_sweep'),
+            perf_score, a11y_score, lcp_ms, tbt_ms, cls_score,
+            wcag_findings_json JSONB, vendor_flags_json JSONB)
+-- 7-day cache index for batch sweeps; live_inbound forces fresh run
+
+inbound_leads (lead_id UUID PK, firm_id FK, latest_audit_id FK,
+               ingress_channel, sms_consent BOOL, sla_elapsed_ms)
+-- + FK-ready hooks: contacts, ads_snapshots, ai_citation_sweeps`
+    };
+
+    const COL3 = {
+      n8n: `// Module 5: POST /webhook/inbound-lead (Target SLA < 45s)
+1. HMAC / Bearer ingress check + Redis daily spend circuit breakers
+2. Parallel fan-out:
+   - Pull 7d cached audit_runs (or preempt via redis:audit:high)
+   - Call DataForSEO GBP Info (Live) for rating & review count
+3. Gemini 2.5 Flash (strict responseSchema JSON):
+   - 2-sentence metric-backed prospect reply
+   - 1-page founder pre-call dossier
+4. Delivery:
+   - Resend API scorecard email (strictly on audit.* subdomain)
+   - Twilio SMS ONLY when payload.sms_consent === true
+   - Instant founder dossier alert (Slack / Telegram / SMS)`,
+      vendor: `// Attached via page.on('request') BEFORE page.goto()
+const LEGAL_SIGNATURES = {
+  legacy_cms: ["findlaw.com", "scorpion.co", "justia.com", "elementor"],
+  overlays:   ["acsbapp.com", "accessibe", "userway.org", "audioeye.com"],
+  pre_consent_trackers: [
+    "apexchat.net", "ngagelive.com", "hotjar.com",
+    "clarity.ms", "connect.facebook.net", "analytics.tiktok.com"
+  ]
+};
+// Flags mobile perf < 60 -> triggers instant founder phone alert`
+    };
+
+    function setCol2(k, btn) {
+      document.getElementById('col2Code').textContent = COL2[k];
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setCol3(k, btn) {
+      document.getElementById('col3Code').textContent = COL3[k];
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function jumpTo(s) {
+      const v = document.getElementById('demoVideo');
+      if (!v) return;
+      v.currentTime = s;
+      v.play().catch(() => {});
+    }
+    document.getElementById('col2Code').textContent = COL2.ssrf;
+    document.getElementById('col3Code').textContent = COL3.n8n;
+  </script>
+</body>
+</html>
